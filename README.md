@@ -74,6 +74,54 @@ The deterministic analytics engine is responsible for calculating financial metr
 
 This separation is designed to improve numerical reliability, testability and transparency while retaining the flexibility of conversational AI.
 
+## System Architecture
+
+```mermaid 
+flowchart TD
+    U["Restaurant Operator"]
+
+    subgraph Frontend["Frontend — React / TypeScript"]
+        D["Operational Dashboard"]
+        C["Conversational AI"]
+        R["Reports and Alerts"]
+    end
+
+    subgraph Backend["Backend — Python / FastAPI"]
+        API["REST API"]
+        O["LLM Orchestration"]
+        T["Custom Analytics Tools"]
+
+        subgraph Engine["Deterministic Analytics Engine"]
+            F["Financial Metrics"]
+            L["Location Comparisons"]
+            S["Sales Channel Analysis"]
+            P["Daypart Analysis"]
+        end
+    end
+
+    AI["OpenAI Responses API"]
+    DATA["Restaurant Data — JSON / Synthetic"]
+
+    U --> D & C & R
+    D & C & R <--> API
+    API <--> O
+    O <--> AI
+    O <--> T
+    API --> Engine
+    T --> Engine
+    Engine <--> DATA
+
+    classDef frontend fill:#172554,stroke:#60a5fa,color:#ffffff
+    classDef backend fill:#312e81,stroke:#818cf8,color:#ffffff
+    classDef analytics fill:#064e3b,stroke:#34d399,color:#ffffff
+    classDef external fill:#422006,stroke:#f59e0b,color:#ffffff
+
+    class D,C,R frontend
+    class API,O,T backend
+    class F,L,S,P,DATA analytics
+    class AI external
+```
+
 ## Automated Testing
 
 The project includes 385 automated pytest tests covering the deterministic analytics engine and AI tool execution.
